@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Generate QR</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/qrcodejs/qrcode.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+    <h2>Generate QR</h2>
+    <input type="text" id="kode" placeholder="Contoh: S001">
+    <br><br>
+    <button onclick="buatQR()">Buat QR</button>
+    <div id="qrcode" style="margin-top:15px;"></div>
+    <a href="index.html">Kembali</a>
+</div>
+
+<script>
+function buatQR() {
+    document.getElementById("qrcode").innerHTML = "";
+    new QRCode(document.getElementById("qrcode"), {
+        text: document.getElementById("kode").value,
+        width: 200,
+        height: 200
+    });
+}
+</script>
+
+</body>
+</html>
+<!DOCTYPE html>

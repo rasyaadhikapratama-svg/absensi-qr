@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Data Absensi</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Data Absensi</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nama</th>
+                <th>Tanggal</th>
+                <th>Masuk</th>
+                <th>Pulang</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody id="data"></tbody>
+    </table>
+
+    <br>
+    <button onclick="exportExcel()">Export Excel</button>
+    <br><br>
+    <a href="index.html">Kembali</a>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("absensi")) || [];
+let isi = "";
+
+data.forEach(d => {
+    isi += `
+    <tr>
+        <td>${d.id}</td>
+        <td>${d.nama}</td>
+        <td>${d.tanggal}</td>
+        <td>${d.jam_masuk}</td>
+        <td>${d.jam_pulang}</td>
+        <td>${d.status}</td>
+    </tr>`;
+});
+
+document.getElementById("data").innerHTML = isi;
+
+function exportExcel() {
+    let csv = "ID,Nama,Tanggal,Masuk,Pulang,Status\n";
+    data.forEach(d => {
+        csv += `${d.id},${d.nama},${d.tanggal},${d.jam_masuk},${d.jam_pulang},${d.status}\n`;
+    });
+
+    let blob = new Blob([csv], { type: "text/csv" });
+    let url = URL.createObjectURL(blob);
+
+    let a = document.createElement("a");
+    a.href = url;
+    a.download = "data_absensi.csv";
+    a.click();
+}
+</script>
+
+</body>
+</html>
